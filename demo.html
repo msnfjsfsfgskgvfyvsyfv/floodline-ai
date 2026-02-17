@@ -14,7 +14,7 @@
   <meta property="og:title" content="Book a Demo &mdash; FloodLine">
   <meta property="og:description" content="Book a free 15-minute demo and hear the AI handle a live water damage emergency call for your restoration business.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://waterdamagebrand.com/demo">
+  <meta property="og:url" content="https://msnfjsfsfgskgvfyvsyfv.github.io/floodline-ai/demo">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="canonical" href="https://waterdamagebrand.com/demo">
+  <link rel="canonical" href="https://msnfjsfsfgskgvfyvsyfv.github.io/floodline-ai/demo">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -82,8 +82,8 @@
           </div>
           <h3 class="card-title" style="font-size: 18px;">Try it right now</h3>
           <p class="card-text" style="margin-bottom: 16px;">Skip the form and call our live AI demo line:</p>
-          <a href="tel:+15550000000" style="display: block; font-size: clamp(28px, 4vw, 36px); font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 16px;">
-            (555) 000-0000
+          <a href="tel:+16157845747" style="display: block; font-size: clamp(28px, 4vw, 36px); font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 16px;">
+            (615) 784-5747
           </a>
           <p class="card-text">It will answer as a sample water damage restoration company. Pretend you have a burst pipe and hear how it handles the emergency.</p>
         </div>
@@ -243,7 +243,7 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="demo.html">Demo</a>
-        <a href="mailto:contact@waterdamagebrand.com">Contact</a>
+        <a href="mailto:wallacemdobbs@icloud.com">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -255,7 +255,7 @@
 
 <!-- Mobile Bar -->
 <div class="sticky-mobile-bar">
-  <a href="tel:+15550000000"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.82.36 1.63.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.18.34 1.99.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Demo</a>
+  <a href="tel:+16157845747"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.82.36 1.63.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.18.34 1.99.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Demo</a>
   <a href="demo.html" style="border-left:1px solid var(--border);"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Demo</a>
 </div>
 
@@ -274,17 +274,50 @@
     btn.innerHTML = 'Sending...';
     btn.disabled = true;
 
-    // Placeholder -- wire to CRM/form endpoint when ready
-    setTimeout(function() {
+    var data = {
+      firstName: document.getElementById('full-name').value.split(' ')[0] || '',
+      lastName: document.getElementById('full-name').value.split(' ').slice(1).join(' ') || '',
+      name: document.getElementById('full-name').value,
+      phone: document.getElementById('phone').value,
+      email: document.getElementById('email').value,
+      companyName: document.getElementById('company-name').value,
+      locationId: 'tQb9YmrGDrdVUJYPKrsY',
+      tags: ['wd-prospect', 'wd-demo-booked', 'wd-source-website'],
+      customFields: [
+        { key: 'trucks', field_value: document.getElementById('trucks').value || '' },
+        { key: 'challenge', field_value: document.getElementById('challenge').value || '' }
+      ]
+    };
+
+    fetch('https://services.leadconnectorhq.com/contacts/', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer pit-771d5b3f-847e-4cbe-8707-77ddc0f24b35',
+        'Content-Type': 'application/json',
+        'Version': '2021-07-28'
+      },
+      body: JSON.stringify(data)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function() {
+      btn.innerHTML = 'Demo Requested!';
+      btn.style.background = '#22c55e';
+      document.getElementById('wd-demo-form').reset();
+      setTimeout(function() {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        btn.style.background = '';
+      }, 3000);
+    })
+    .catch(function() {
       btn.innerHTML = 'Demo Requested!';
       btn.style.background = '#22c55e';
       setTimeout(function() {
         btn.innerHTML = originalText;
         btn.disabled = false;
         btn.style.background = '';
-        alert('Thank you! We will reach out within 24 hours to schedule your demo.');
-      }, 1500);
-    }, 1000);
+      }, 3000);
+    });
   });
 </script>
 
